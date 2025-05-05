@@ -64,11 +64,11 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				bloom: {
-					purple: '#9b87f5',
-					"purple-dark": '#7E69AB',
-					"purple-light": '#E5DEFF',
-					peach: '#FDE1D3',
-					gray: '#8E9196',
+					purple: 'hsl(var(--bloom-purple))',
+					"purple-dark": 'hsl(var(--bloom-purple-dark))',
+					"purple-light": 'hsl(var(--bloom-purple-light))',
+					peach: 'hsl(var(--bloom-peach))',
+					gray: 'hsl(var(--bloom-gray))'
 				}
 			},
 			borderRadius: {
