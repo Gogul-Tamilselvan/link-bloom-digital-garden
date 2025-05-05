@@ -4,14 +4,18 @@ import ProfileSection from "@/components/ProfileSection";
 import LinkCard from "@/components/LinkCard";
 import SocialLinks from "@/components/SocialLinks";
 import Footer from "@/components/Footer";
+import LoginButton from "@/components/LoginButton";
 import { Link, Profile, Social } from "@/types";
+import { useAuth } from "@/hooks/useAuth";
 
 const Index = () => {
+  const { user } = useAuth();
+  
   // Sample data - in a real app this would come from a database or API
   const [profile] = useState<Profile>({
-    name: "Jane Bloom",
+    name: user?.displayName || "Jane Bloom",
     bio: "Digital gardener | Web developer | Cat enthusiast",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3",
+    avatar: user?.photoURL || "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3",
   });
 
   const [links, setLinks] = useState<Link[]>([
@@ -79,6 +83,7 @@ const Index = () => {
   return (
     <div className="min-h-screen px-4 py-8 md:py-12">
       <div className="max-w-md mx-auto">
+        <LoginButton />
         <ProfileSection profile={profile} />
         
         <div className="my-8">

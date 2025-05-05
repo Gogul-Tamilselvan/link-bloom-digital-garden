@@ -32,7 +32,7 @@ const SocialLinks = ({ socials }: SocialLinksProps) => {
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-10 h-10 rounded-full flex items-center justify-center glass-card text-bloom-purple hover:text-bloom-purple-dark transition-colors duration-300"
+          className="w-10 h-10 rounded-full flex items-center justify-center bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
         >
           {getIcon(social.platform)}
         </a>
