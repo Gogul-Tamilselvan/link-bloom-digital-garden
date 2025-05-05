@@ -18,3 +18,10 @@ export interface Profile {
   bio: string;
   avatar: string;
 }
+
+export interface UserData {
+  profile: Profile;
+  links: Link[];
+  socials: Social[];
+  updatedAt: Date;
+}

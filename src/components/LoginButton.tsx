@@ -2,12 +2,19 @@
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { LogIn, LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const LoginButton = () => {
   const { user, signInWithGoogle, signOut, loading } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignIn = async () => {
+    await signInWithGoogle();
+    navigate("/dashboard");
+  };
 
   return (
-    <div className="flex justify-center mt-4 animate-fade-in opacity-0" style={{ animationDelay: "0.3s" }}>
+    <div className="flex justify-center animate-fade-in opacity-0" style={{ animationDelay: "0.3s" }}>
       {user ? (
         <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-2">
@@ -31,7 +38,7 @@ const LoginButton = () => {
         </div>
       ) : (
         <Button 
-          onClick={signInWithGoogle} 
+          onClick={handleSignIn} 
           disabled={loading}
           className="flex gap-2 items-center"
         >
