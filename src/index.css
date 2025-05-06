@@ -72,23 +72,17 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground transition-colors duration-300;
   }
 }
 
 @layer components {
   .glass-card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
+    @apply dark:bg-black/20 bg-white/50 backdrop-blur-md border border-white/10 dark:border-white/5 shadow-sm transition-all;
   }
 
   .glass-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(var(--primary), 0.3);
+    @apply transform -translate-y-1 shadow-md border-primary/20 dark:border-primary/30;
   }
 
   .animate-pulse-gentle {
