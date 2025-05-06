@@ -11,20 +11,19 @@ interface ProfilePreviewProps {
 }
 
 const ProfilePreview = ({ profile, links, socials }: ProfilePreviewProps) => {
-  const previewLinks = links.map(link => ({
-    ...link,
-    // Create dummy onClick handler that doesn't do anything
-    onClick: () => {}
-  }));
-
   return (
     <div className="flex flex-col items-center">
       <ProfileSection profile={profile} />
       
       <div className="w-full my-4 space-y-2">
-        {links.length > 0 ? (
+        {links && links.length > 0 ? (
           links.map((link) => (
-            <LinkCard key={link.id} link={link} onClick={() => {}} preview />
+            <LinkCard 
+              key={link.id} 
+              link={link} 
+              onClick={() => {}} 
+              preview 
+            />
           ))
         ) : (
           <div className="text-center py-4 text-sm text-muted-foreground">
@@ -33,7 +32,7 @@ const ProfilePreview = ({ profile, links, socials }: ProfilePreviewProps) => {
         )}
       </div>
       
-      {socials.length > 0 ? (
+      {socials && socials.length > 0 ? (
         <SocialLinks socials={socials} />
       ) : (
         <div className="text-center py-4 text-sm text-muted-foreground">

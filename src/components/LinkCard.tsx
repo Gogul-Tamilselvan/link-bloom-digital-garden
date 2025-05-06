@@ -37,8 +37,8 @@ const LinkCard = ({ link, onClick, preview = false }: LinkCardProps) => {
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`block w-full animate-fade-in opacity-0 ${preview ? 'pointer-events-none' : ''}`}
-      style={{ animationDelay: `${0.2 + parseInt(link.id) * 0.1}s` }}
+      className={`block w-full ${preview ? 'pointer-events-none' : ''}`}
+      style={{ animation: "fadeIn 0.5s ease forwards" }}
     >
       <div className="glass-card link-card rounded-xl p-4 mb-3 relative group">
         <div className="flex items-center">
